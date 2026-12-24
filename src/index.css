@@ -65,3 +65,130 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-draw-land, .animate-sheet { animation: none; }
 }
+
+/* ---------- Landing: night stadium ---------- */
+
+@keyframes flip-in {
+  0% { transform: rotateX(-90deg); opacity: 0; }
+  60% { transform: rotateX(12deg); opacity: 1; }
+  100% { transform: none; }
+}
+.animate-flip { animation: flip-in .55s cubic-bezier(.2, .8, .3, 1) both; transform-origin: 50% 50%; }
+
+/* Floodlights clunk on with a short flicker */
+@keyframes lights-on {
+  0%, 30% { opacity: 0; }
+  34% { opacity: .9; }
+  38% { opacity: .15; }
+  44% { opacity: 1; }
+  48% { opacity: .5; }
+  100% { opacity: 1; }
+}
+.lights-on { animation: lights-on 1.6s ease-out .3s both; }
+
+@keyframes beam-sway {
+  0%, 100% { transform: rotate(var(--beam-a)); }
+  50% { transform: rotate(calc(var(--beam-a) + 4deg)); }
+}
+.beam { animation: beam-sway 9s ease-in-out infinite; transform-origin: 50% 0; }
+
+/* Pitch markings draw themselves */
+@keyframes chalk-draw { to { stroke-dashoffset: 0; } }
+.chalk-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: chalk-draw 1.6s cubic-bezier(.6, 0, .2, 1) 1.1s forwards; }
+
+@keyframes camera-drift {
+  0%, 100% { transform: perspective(900px) rotateX(54deg) translateY(0) scale(1); }
+  50% { transform: perspective(900px) rotateX(54deg) translateY(-2%) scale(1.04); }
+}
+.pitch-3d { transform: perspective(900px) rotateX(54deg); transform-origin: 50% 100%; animation: camera-drift 16s ease-in-out 2.6s infinite; }
+
+@keyframes slam {
+  0% { transform: scale(1.6) translateY(-10px); opacity: 0; filter: blur(14px); }
+  60% { transform: scale(.97); opacity: 1; filter: blur(0); }
+  100% { transform: none; opacity: 1; }
+}
+.slam { animation: slam .7s cubic-bezier(.2, .9, .25, 1) both; }
+
+@keyframes rise {
+  from { transform: translateY(22px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.rise { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; }
+
+/* Ball rolls onto the pitch and settles */
+@keyframes roll-in {
+  0% { transform: translateX(-70vw) rotate(-900deg); }
+  70% { transform: translateX(14px) rotate(8deg); }
+  85% { transform: translateX(-5px) rotate(-3deg); }
+  100% { transform: none; }
+}
+.roll-in { animation: roll-in 1.5s cubic-bezier(.25, .8, .35, 1) 2s both; }
+
+@keyframes ball-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes shadow-idle {
+  0%, 100% { transform: scaleX(1); opacity: .55; }
+  50% { transform: scaleX(.7); opacity: .3; }
+}
+.ball-idle { animation: ball-idle 1.1s cubic-bezier(.45, 0, .55, 1) 3.6s infinite; }
+.shadow-idle { animation: shadow-idle 1.1s cubic-bezier(.45, 0, .55, 1) 3.6s infinite; }
+
+@keyframes kick {
+  0% { transform: none; }
+  45% { transform: translate(38vw, -46vh) rotate(720deg) scale(.35); opacity: 1; }
+  46% { opacity: 0; }
+  80% { transform: translate(-30vw, 0) rotate(0) scale(1); opacity: 0; }
+  81% { opacity: 1; }
+  100% { transform: none; }
+}
+.kick { animation: kick 1.6s cubic-bezier(.3, .6, .4, 1) both; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 38s linear infinite; }
+
+/* Dot-matrix look for the LED ticker and scoreboard */
+@utility led {
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px);
+  background-size: 5px 5px;
+}
+
+@keyframes gol-pop {
+  0% { transform: scale(.3) rotate(-8deg); opacity: 0; }
+  55% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+.gol-pop { animation: gol-pop .6s cubic-bezier(.2, .9, .3, 1.3) both; }
+
+@keyframes flash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.flash { animation: flash .9s ease-out both; }
+
+/* Final shot: ball flies from the spot into the top corner, the net bulges */
+@keyframes shot {
+  0% { transform: translate(0, 0) scale(1) rotate(0); }
+  100% { transform: translate(var(--shot-x), var(--shot-y)) scale(.32) rotate(1080deg); }
+}
+.shot { animation: shot .75s cubic-bezier(.15, .6, .3, 1) .35s both; }
+
+@keyframes net-bulge {
+  0% { transform: none; }
+  35% { transform: translateY(-3%) scale(1.06, 1.1); }
+  65% { transform: scale(.98, .97); }
+  100% { transform: none; }
+}
+.net-bulge { animation: net-bulge .7s ease-out 1.08s both; transform-origin: 70% 30%; }
+
+@keyframes crowd-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flip, .lights-on, .beam, .pitch-3d, .slam, .rise, .roll-in, .ball-idle, .shadow-idle, .kick, .marquee, .gol-pop, .flash, .shot, .net-bulge { animation: none !important; }
+  .chalk-draw { animation: none; stroke-dashoffset: 0; }
+}
