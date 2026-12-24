@@ -1,26 +1,26 @@
-
 export type MatchStatus = 'pending' | 'finished' | 'bye';
 
-export interface Goal {
-  playerId: string; // Player name/id
+export type EventType = 'goal' | 'yellow' | 'red';
+
+export interface MatchEvent {
+  id: string;
+  type: EventType;
   teamId: string;
+  /** Player name; empty when the scorer was not recorded */
+  player: string;
+  /** Only for goals */
+  assist?: string;
+  minute?: number;
 }
 
 export interface Match {
   id: string;
   roundIndex: number;
   homeTeamId: string;
-  awayTeamId: string | null; // null means BYE
-  scoreHome?: number;
-  scoreAway?: number;
-  homeGoals?: string[]; // Array of player names who scored for home team
-  awayGoals?: string[]; // Array of player names who scored for away team
-  homeAssists?: string[]; // Array of player names who assisted for home team
-  awayAssists?: string[]; // Array of player names who assisted for away team
-  homeYellowCards?: string[]; // Array of player names who got yellow card
-  awayYellowCards?: string[]; // Array of player names who got yellow card
-  homeRedCards?: string[]; // Array of player names who got red card
-  awayRedCards?: string[]; // Array of player names who got red card
+  awayTeamId: string | null; // null means the home team advances without playing
+  events: MatchEvent[];
+  /** Set when the match ended level and was decided on penalties */
+  penaltyWinnerId?: string;
   winnerTeamId?: string;
   status: MatchStatus;
 }
@@ -34,16 +34,14 @@ export interface Team {
   id: string;
   name: string;
   players: string[];
-  captainName?: string; // Jamoa sardori nomi
+  captainName?: string;
 }
 
 export interface Tournament {
   id: string;
   name: string;
   playersPerTeam: number;
-  date?: string;
   createdAt: number;
-  championTeamId?: string;
 }
 
 export interface TournamentState {

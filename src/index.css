@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-chalk: #F3F5EF;
+  --color-paper: #FFFFFF;
+  --color-ink: #17261D;
+  --color-muted: #69786E;
+  --color-line: #DDE3DA;
+  --color-pitch: #1F5C3A;
+  --color-pitch-hover: #19502F;
+  --color-turf: #184C30;
+  --color-whistle: #F2C230;
+  --color-card-red: #D8412F;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-chalk text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pitch);
+    outline-offset: 2px;
+  }
+  button:not(:disabled), [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@utility font-condensed {
+  font-stretch: 72%;
+}
+@utility font-wide {
+  font-stretch: 112%;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility pitch-stripes {
+  background-color: var(--color-pitch);
+  background-image: repeating-linear-gradient(90deg, var(--color-pitch) 0 92px, var(--color-turf) 92px 184px);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* The one orchestrated moment: a team name landing during the draw */
+@keyframes draw-land {
+  0% { transform: translateY(18px) scale(.96); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.animate-draw-land { animation: draw-land .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.animate-sheet { animation: sheet-up .22s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-draw-land, .animate-sheet { animation: none; }
+}
