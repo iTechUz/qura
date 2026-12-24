@@ -1,37 +1,35 @@
 
-# EduCup Tournament Manager MVP
+# EduCup — turnir boshqaruvi
 
-O'quv markazlari uchun futbol musobaqalarini boshqarish tizimi. 
+O'quv markazlari uchun futbol turnirlarini (pley-off tizimida) boshqarish ilovasi. Jamoalar kiritiladi, qura tashlanadi, natijalar maydon chetida telefondan yoziladi, jadval, statistika va Telegram uchun e'lonlar o'zi tayyorlanadi.
 
-## 🚀 Texnologiyalar
-- **React + Vite + TypeScript**
-- **Zustand**: State management (KISS)
-- **Tailwind CSS**: Dashboard UI
-- **Local Storage**: Ma'lumotlarni saqlash (Persistence)
-- **Lucide React**: Ikonkalar
+## Texnologiyalar
+- React 19, Vite, TypeScript
+- Tailwind CSS 4 (`@tailwindcss/vite`), Archivo shrifti (`@fontsource-variable/archivo`, internetsiz ham ishlaydi)
+- Zustand (`persist`) — ma'lumotlar brauzerning localStorage'ida, kalit: `educup-storage`
+- html-to-image — Telegram uchun rasm (post 4:5, story 9:16)
 
-## ⚽️ Knockout Progression Logic
-1. **Round 1**: Random Shuffle (Fisher-Yates) orqali pairing qilinadi. Jamoalar soni toq bo'lsa (masalan 7), bitta jamoa "BYE" holatida avtomatik o'tadi.
-2. **Keyingi Round**: Faqat hamma g'oliblar aniqlangandan keyin generatsiya qilinadi.
-3. **Downstream Reset**: Agar 1-bosqich natijasi o'zgartirilsa va keyingi bosqichlar mavjud bo'lsa, tizim ogohlantirish beradi va keyingi bosqichlarni reset qiladi.
-4. **Tied Matches**: Agar hisob teng bo'lsa, tizim "Select Winner" dropdownini majburiy qilib qo'yadi.
+## Bo'limlar
+- **Turnir** — holat, keyingi o'yin, to'purarlar, turnirni o'chirish.
+- **Jamoalar** — 16 tagacha jamoa, tarkib va sardor. Sinov uchun namuna jamoalar.
+- **Jadval** — qura marosimi, pley-off jadvali, natija kiritish (gol, golli pas, sariq/qizil kartochka, daqiqa, penalti).
+- **Statistika** — o'yinchilar va jamoalar reytingi.
+- **Telegram** — rasm va matnli e'lonlar, zaxira nusxa (JSON) va Excel uchun CSV.
+- **Ekranga chiqarish** (`#/screen`) — proyektor yoki televizor uchun katta ko'rinish. Boshqa tabda kiritilgan natijalar o'zi yangilanadi.
 
-## 📱 Telegram Export
-- Har bir bosqich uchun maxsus formatlangan O'zbek tilidagi matnlar.
-- **Copy**: Bir klik bilan clipboardga nusxalash.
-- **Share**: To'g'ridan-to'g'ri Telegram share linki orqali yuborish.
-- **Formatting**: Emoji bilan bezatilgan professional turnir xabarlari.
+## Turnir qoidalari
+1. **Qura**: jamoalar bittalab tortiladi va qaysi tartibda chiqsa, jadvalga aynan shunday tushadi.
+2. **O'yinsiz o'tish**: jamoalar soni 2, 4, 8, 16 ga teng bo'lmasa, jadval keyingi darajagacha to'ldiriladi. Ortiqcha joylar faqat birinchi bosqichda bo'ladi, shuning uchun hech bir jamoa ikki marta o'ynamasdan o'tib ketmaydi.
+3. **Hisob** kiritilgan gollardan hisoblanadi. Durangda penalti g'olibi tanlanmasa, natija saqlanmaydi.
+4. **Keyingi bosqich** bosqichdagi hamma o'yin tugagach tuziladi. G'olib o'zgaradigan tuzatish kiritilsa, keyingi bosqichlar o'chiriladi va qayta tuziladi. G'olib o'zgarmasa, hech narsa o'chmaydi.
+5. **Statistika** o'yinchini jamoa va ism bo'yicha ajratadi, shuning uchun turli jamoalardagi bir xil ismli o'yinchilar aralashib ketmaydi.
 
-## 🛠 O'rnatish va Ishga tushirish
+## Ishga tushirish
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-## 💾 LocalStorage Kalitlari
-- `educup-storage`: Hamma turnir, jamoa va bosqichlar ma'lumotlari.
-
-## 🔮 Kelajakdagi rejalar
-- Group Stage + Knockout qo'shish.
-- PDF jadval generatsiyasi.
-- Jamoa logolarini yuklash.
+## Eski ma'lumotlar
+Oldingi versiyada saqlangan turnirlar (va eski zaxira fayllar) ochilganda avtomatik yangi formatga o'tkaziladi.
