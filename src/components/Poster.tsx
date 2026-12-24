@@ -60,7 +60,7 @@ export const Poster = React.forwardRef<HTMLDivElement, Props & { id?: string }>(
             </div>
             <p className="mt-6 text-[20px] font-semibold text-white/80">Chempion</p>
             <div className="mt-3"><Crest team={champ} size={story ? 110 : 84} /></div>
-            <h1 className="mt-4 font-wide font-extrabold leading-[0.95] tracking-[-0.03em]" style={{ fontSize: story ? 60 : 50 }}>{champ?.name}</h1>
+            <p className="mt-4 font-wide font-extrabold leading-[0.95] tracking-[-0.03em]" style={{ fontSize: story ? 60 : 50 }}>{champ?.name}</p>
             {top && <p className="mt-6 rounded-xl bg-white/12 px-4 py-2.5 text-[16px]">Eng ko'p gol: <b>{top.name}</b>, {top.goals}</p>}
           </div>
           <Footer tournament={tournament} />
@@ -76,9 +76,9 @@ export const Poster = React.forwardRef<HTMLDivElement, Props & { id?: string }>(
       <div ref={ref}>
         <Frame format={format} id={id}>
           <p className="text-[16px] font-semibold text-white/80">{tournament.name}</p>
-          <h1 className={`${story ? 'mt-16' : 'mt-2'} font-wide font-extrabold leading-[0.95] tracking-[-0.03em]`} style={{ fontSize: story ? 56 : 44 }}>
+          <p className={`${story ? 'mt-16' : 'mt-2'} font-wide font-extrabold leading-[0.95] tracking-[-0.03em]`} style={{ fontSize: story ? 56 : 44 }}>
             {roundName(roundIdx, teams.length)}<br />natijalari
-          </h1>
+          </p>
           <div className={`flex flex-col ${story ? 'mt-10 gap-3' : 'mt-6 gap-2'}`}>
             {list.map(m => {
               const [h, a] = score(m);
@@ -119,7 +119,7 @@ export const Poster = React.forwardRef<HTMLDivElement, Props & { id?: string }>(
       <Frame format={format} id={id}>
         <div className={story ? 'flex flex-1 flex-col justify-center' : ''}>
         <p className="text-[16px] font-semibold text-white/80">{roundName(rIdx, teams.length)}</p>
-        <h1 className="mt-2 font-wide font-extrabold leading-[0.95] tracking-[-0.03em]" style={{ fontSize: story ? 58 : 46 }}>{title}</h1>
+        <p className="mt-2 font-wide font-extrabold leading-[0.95] tracking-[-0.03em]" style={{ fontSize: story ? 58 : 46 }}>{title}</p>
         <div className={`${story ? 'mt-10' : 'mt-7'} grid -rotate-2 grid-cols-[1fr_auto_1fr] items-center rounded-2xl bg-white px-4 py-5 text-center text-[#17261D] shadow-[0_6px_0_#17261D]`}>
           {[m.homeTeamId, m.awayTeamId].map((tid, i) => (
             <div key={tid ?? i} className={`flex flex-col items-center gap-2 text-[16px] font-bold leading-tight ${i === 1 ? 'order-3' : ''}`}>
