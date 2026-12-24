@@ -1,10 +1,10 @@
 import React from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Home, Users, GitFork, BarChart3, Send, MonitorPlay } from 'lucide-react';
 import { useTournamentStore } from '../store';
 
 const NAV = [
-  { to: '/', label: 'Turnir', icon: Home },
+  { to: '/turnir', label: 'Turnir', icon: Home },
   { to: '/teams', label: 'Jamoalar', icon: Users },
   { to: '/bracket', label: 'Jadval', icon: GitFork },
   { to: '/stats', label: 'Statistika', icon: BarChart3 },
@@ -12,12 +12,12 @@ const NAV = [
 ];
 
 const Logo = () => (
-  <div className="flex items-center gap-2.5">
+  <Link to="/" aria-label="EduCup bosh sahifasi" className="flex items-center gap-2.5">
     <span className="relative size-[26px] rounded-full bg-pitch">
       <span className="absolute inset-[7px] rounded-full border-2 border-white" />
     </span>
     <span className="font-wide text-[22px] font-extrabold tracking-[-0.02em]">EduCup</span>
-  </div>
+  </Link>
 );
 
 export const Layout: React.FC = () => {
@@ -35,7 +35,6 @@ export const Layout: React.FC = () => {
             <NavLink
               key={to}
               to={to}
-              end={to === '/'}
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
                   isActive ? 'bg-chalk font-bold text-ink shadow-[inset_3px_0_0_var(--color-pitch)]' : 'font-medium text-muted hover:text-ink'
@@ -78,7 +77,6 @@ export const Layout: React.FC = () => {
             <NavLink
               key={to}
               to={to}
-              end={to === '/'}
               className={({ isActive }) => `flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${isActive ? 'text-pitch' : 'text-muted'}`}
             >
               {({ isActive }) => (

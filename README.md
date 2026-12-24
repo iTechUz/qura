@@ -10,6 +10,7 @@ O'quv markazlari uchun futbol turnirlarini (pley-off tizimida) boshqarish ilovas
 - html-to-image — Telegram uchun rasm (post 4:5, story 9:16)
 
 ## Bo'limlar
+- **Bosh sahifa** (`#/`) — taqdimot: o'zi o'ynab ko'rsatadigan namuna turnir, imkoniyatlar, savollar. Ilova `#/turnir` dan boshlanadi.
 - **Turnir** — holat, keyingi o'yin, to'purarlar, turnirni o'chirish.
 - **Jamoalar** — 16 tagacha jamoa, tarkib va sardor. Sinov uchun namuna jamoalar.
 - **Jadval** — qura marosimi, pley-off jadvali, natija kiritish (gol, golli pas, sariq/qizil kartochka, daqiqa, penalti).

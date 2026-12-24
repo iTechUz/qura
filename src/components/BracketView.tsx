@@ -126,7 +126,7 @@ export const BracketView: React.FC<Props> = ({ rounds, teams, onSelect, tone = '
 
         if (!m) {
           return (
-            <div key={slot.key} className={`absolute flex flex-col justify-center rounded-[7px] ${isFinal ? 'bg-ink text-white' : 'bg-paper/85'}`} style={style}>
+            <div key={slot.key} className={`absolute flex flex-col justify-center rounded-[7px] ${isFinal ? 'bg-ink text-white' : 'bg-paper/85 text-ink'}`} style={style}>
               <Row team={slot.home} state="open" dark={isFinal} />
               <div className={`h-px ${isFinal ? 'bg-white/12' : 'bg-line'}`} />
               <Row team={slot.away} state="open" dark={isFinal} />
