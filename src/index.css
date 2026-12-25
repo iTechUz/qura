@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
 
   --color-chalk: #F3F5EF;
   --color-paper: #FFFFFF;
@@ -190,5 +191,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-flip, .lights-on, .beam, .pitch-3d, .slam, .rise, .roll-in, .ball-idle, .shadow-idle, .kick, .marquee, .gol-pop, .flash, .shot, .net-bulge { animation: none !important; }
+  [style*="crowd-wave"] { animation: none !important; }
   .chalk-draw { animation: none; stroke-dashoffset: 0; }
 }

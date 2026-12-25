@@ -10,7 +10,7 @@ O'quv markazlari uchun futbol turnirlarini (pley-off tizimida) boshqarish ilovas
 - html-to-image — Telegram uchun rasm (post 4:5, story 9:16)
 
 ## Bo'limlar
-- **Bosh sahifa** (`#/`) — "kechki stadion" taqdimoti: chiroqlar yonadi, maydon chiziqlari chiziladi, to'p dumalab kiradi (bosib tepish mumkin); jonli tablo namuna turnirni gol-ma-gol o'ynab beradi; scroll bilan yuradigan to'p; oxirida darvozaga gol va konfetti. `prefers-reduced-motion` yoqilgan bo'lsa, animatsiyalar o'chadi. Ilova `#/turnir` dan boshlanadi.
+- **Bosh sahifa** (`#/`) — taqdimot, har bo'lim o'yin kunining bir buyumi uslubida: kechki stadion (chiroqlar, maydon, tepiladigan to'p), TV tablo (namuna turnir gol-ma-gol), murabbiy doskasi (scroll bilan chiziladigan reja), maydon cheti va planshet-papka, Telegram kanal, hakam kartochkalari, sport gazetasi (savollar), darvozaga gol, stadion o'rindiqlari. `prefers-reduced-motion` yoqilsa animatsiyalar o'chadi. Kod: `src/components/landing/`. Ilova `#/turnir` dan boshlanadi.
 - **Turnir** — holat, keyingi o'yin, to'purarlar, turnirni o'chirish.
 - **Jamoalar** — 16 tagacha jamoa, tarkib va sardor. Sinov uchun namuna jamoalar.
 - **Jadval** — qura marosimi, pley-off jadvali, natija kiritish (gol, golli pas, sariq/qizil kartochka, daqiqa, penalti).

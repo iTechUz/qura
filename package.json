@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
     "html-to-image": "^1.11.11",
     "lucide-react": "^0.563.0",
     "react": "^19.2.4",
