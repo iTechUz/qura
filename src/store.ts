@@ -11,6 +11,7 @@ interface TournamentActions {
   addTeam: (name: string) => void;
   seedTeams: () => void;
   removeTeam: (id: string) => void;
+  renameTeam: (id: string, name: string) => boolean;
   updateTeamPlayers: (id: string, players: string[]) => void;
   setTeamCaptain: (id: string, playerName: string) => void;
   /** Starts the tournament with the exact order the draw produced */
@@ -56,6 +57,14 @@ export const useTournamentStore = create<Store>()(
         const { rounds, tournament } = get();
         if (rounds.length > 0 || !tournament) return;
         set({ teams: demoTeams(tournament.playersPerTeam) });
+      },
+
+      renameTeam: (id, name) => {
+        const clean = name.trim().replace(/\s+/g, ' ');
+        const { teams } = get();
+        if (!clean || teams.some(t => t.id !== id && t.name.toLowerCase() === clean.toLowerCase())) return false;
+        set({ teams: teams.map(t => (t.id === id ? { ...t, name: clean } : t)) });
+        return true;
       },
 
       removeTeam: (id) => set(state => (state.rounds.length > 0 ? state : { teams: state.teams.filter(t => t.id !== id) })),

@@ -116,7 +116,7 @@ export const Share: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1180px] space-y-8">
-      <PageHeader title="Telegram" description="Natijalarni rasm yoki matn ko'rinishida kanal va guruhlarga yuboring." />
+      <PageHeader title="Ulashish" description="Natijalarni Telegram kanal va guruhlariga rasm yoki matn qilib yuboring." />
 
       <Panel className="grid gap-6 p-5 lg:grid-cols-[1fr_auto]">
         <div className="space-y-5 min-w-0">
@@ -207,21 +207,6 @@ export const Share: React.FC = () => {
         </div>
       </Panel>
 
-      <Panel className="space-y-4 p-5">
-        <div>
-          <h2 className="text-[17px] font-bold">Zaxira nusxa va fayllar</h2>
-          <p className="text-[14px] text-muted">
-            Ma'lumotlar faqat shu brauzerda saqlanadi. Boshqa qurilmaga o'tish yoki xavfsiz saqlash uchun zaxira nusxa oling.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2.5">
-          <Button onClick={() => exportBackup({ tournament, teams, rounds })}><Download />Zaxira nusxa olish</Button>
-          <Button variant="secondary" onClick={() => fileRef.current?.click()}><Upload />Zaxiradan tiklash</Button>
-          <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) restore(f); e.target.value = ''; }} />
-          <Button variant="secondary" disabled={rounds.length === 0} onClick={() => exportMatchesCsv(tournament, teams, rounds)}>O'yinlar (Excel uchun CSV)</Button>
-          <Button variant="secondary" disabled={teams.length === 0} onClick={() => exportPlayersCsv(tournament, teams, rounds)}>O'yinchilar (Excel uchun CSV)</Button>
-        </div>
-      </Panel>
     </div>
   );
 };

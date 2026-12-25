@@ -11,11 +11,11 @@ O'quv markazlari uchun futbol turnirlarini (pley-off tizimida) boshqarish ilovas
 
 ## Bo'limlar
 - **Bosh sahifa** (`#/`) — taqdimot, har bo'lim o'yin kunining bir buyumi uslubida: kechki stadion (chiroqlar, maydon, tepiladigan to'p), TV tablo (namuna turnir gol-ma-gol), murabbiy doskasi (scroll bilan chiziladigan reja), maydon cheti va planshet-papka, Telegram kanal, hakam kartochkalari, sport gazetasi (savollar), darvozaga gol, stadion o'rindiqlari. `prefers-reduced-motion` yoqilsa animatsiyalar o'chadi. Kod: `src/components/landing/`. Ilova `#/turnir` dan boshlanadi.
-- **Turnir** — holat, keyingi o'yin, to'purarlar, turnirni o'chirish.
-- **Jamoalar** — 16 tagacha jamoa, tarkib va sardor. Sinov uchun namuna jamoalar.
-- **Jadval** — qura marosimi, pley-off jadvali, natija kiritish (gol, golli pas, sariq/qizil kartochka, daqiqa, penalti).
+- **Turnir** — "Turnir yo'li": 4 qadam (Jamoalar, Qura, O'yinlar, Chempion), hozirgi qadam va bitta asosiy tugma; to'purarlar; zaxira nusxa, Excel, turnirni o'chirish.
+- **Jamoalar** — 16 tagacha jamoa, tarkib va sardor, jamoa nomini o'zgartirish, o'yinchilar ro'yxatini birdan joylash. Sinov uchun namuna jamoalar.
+- **O'yinlar** — qura marosimi; telefonda o'yinlar ro'yxati, kompyuterda pley-off jadvali; natija kiritish: jamoa ostidagi "+ Gol" va o'yinchini bosish, pas va daqiqa ixtiyoriy, kartochkalar, penalti.
 - **Statistika** — o'yinchilar va jamoalar reytingi.
-- **Telegram** — rasm va matnli e'lonlar, zaxira nusxa (JSON) va Excel uchun CSV.
+- **Ulashish** — Telegram uchun rasm (post/story) va matnli e'lonlar.
 - **Ekranga chiqarish** (`#/screen`) — proyektor yoki televizor uchun katta ko'rinish. Boshqa tabda kiritilgan natijalar o'zi yangilanadi.
 
 ## Turnir qoidalari

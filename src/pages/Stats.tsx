@@ -66,7 +66,7 @@ export const Stats: React.FC = () => {
     <div className="mx-auto max-w-[1180px] space-y-6">
       <PageHeader
         title="Statistika"
-        description={`${stats.matchesPlayed} ta o'yin o'ynaldi, ${stats.totalGoals} ta gol urildi.`}
+        description={stats.matchesPlayed ? `${stats.matchesPlayed} ta o'yin o'ynaldi, ${stats.totalGoals} ta gol urildi.` : "Hali o'yin natijasi yo'q. Natijalar kiritilgach to'purarlar, golli paslar va kartochkalar shu yerda chiqadi."}
         actions={
           <div className="flex rounded-lg border border-line bg-paper p-1" role="tablist">
             {(['players', 'teams'] as const).map(t => (
